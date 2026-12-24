@@ -4,7 +4,6 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import pages.LandingPage;
 
-import static utils.PropertiesManager.getProp;
 import static utils.PropertiesManager.getPropRef;
 
 public class LoginSteps{

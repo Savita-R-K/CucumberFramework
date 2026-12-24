@@ -2,7 +2,6 @@ package steps;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
-import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -18,6 +17,7 @@ import static utils.PropertiesManager.initProp;
 public class hooks {
     ThreadLocal<LandingPage> landingPage;
 
+//  To initialize driver only for the particular tagged scenarios like only for UI => Before("@UI")
     @Before
     public void initTest() {
         initProp();
@@ -30,24 +30,24 @@ public class hooks {
             getDriver().quit();
         }
     }
-
-    public static String getScreenshotPathForTest(
-            String testCaseName, WebDriver driver)
-            throws IOException {
-
-        TakesScreenshot screenshot = (TakesScreenshot) driver;
-
-        File src = screenshot.getScreenshotAs(OutputType.FILE);
-
-        File dest = new File(
-                System.getProperty("user.dir")
-                        + "//reports//"
-                        + testCaseName + "_"
-                        + Thread.currentThread().getId()
-                        + ".png");
-
-        FileUtils.copyFile(src, dest);
-
-        return dest.getAbsolutePath();
-    }
+//
+//    public static String getScreenshotPathForTest(
+//            String testCaseName, WebDriver driver)
+//            throws IOException {
+//
+//        TakesScreenshot screenshot = (TakesScreenshot) driver;
+//
+//        File src = screenshot.getScreenshotAs(OutputType.FILE);
+//
+//        File dest = new File(
+//                System.getProperty("user.dir")
+//                        + "//reports//"
+//                        + testCaseName + "_"
+//                        + Thread.currentThread().getId()
+//                        + ".png");
+//
+//        FileUtils.copyFile(src, dest);
+//
+//        return dest.getAbsolutePath();
+//    }
 }

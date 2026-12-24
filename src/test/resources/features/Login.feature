@@ -1,6 +1,6 @@
 Feature: Application Login
 
-  @regression
+  @regression @DataTable
   Scenario Outline: Login with multiple credentials
     Given user navigates to landing page
     When user login with "<username>" and "<password>"
