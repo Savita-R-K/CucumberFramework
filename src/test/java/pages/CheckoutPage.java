@@ -13,21 +13,13 @@ public class CheckoutPage extends AbstractComponent {
     @FindBy(xpath = "//a[contains(@class,'action__submit')]")
     WebElement placeOrderBtn;
 
-
-    WebDriver driver;
-    public CheckoutPage(WebDriver driver) {
-        super(driver);
-        this.driver=driver;
-    }
-
     public void selectCountry(String countryName) {
         countryInputBox.sendKeys(countryName);
         jsClick(selectCountry);
     }
 
-    public ConfirmationPage placeOrder() {
+    public void placeOrder() {
         jsClick(placeOrderBtn);
-        return new ConfirmationPage(driver);
     }
 
 }

@@ -4,6 +4,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.DriverManager;
 
 
 import java.time.Duration;
@@ -12,8 +13,8 @@ public class AbstractComponent{
 
     WebDriver driver;
 
-    public AbstractComponent(WebDriver driver) {
-        this.driver=driver;
+    public AbstractComponent() {
+        this.driver = DriverManager.getDriver();
         PageFactory.initElements(driver,this);
     }
 

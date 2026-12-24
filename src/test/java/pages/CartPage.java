@@ -1,6 +1,6 @@
 package pages;
 
-import org.openqa.selenium.WebDriver;
+
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -14,13 +14,6 @@ public class CartPage extends AbstractComponent {
     @FindBy(css = ".totalRow button")
     WebElement checkoutBtn;
 
-
-    WebDriver driver;
-    public CartPage(WebDriver driver) {
-        super(driver);
-        this.driver=driver;
-    }
-
     public List<WebElement> getCartItems(){
         return cartItems;
     }
@@ -29,8 +22,7 @@ public class CartPage extends AbstractComponent {
         return getCartItems().stream().anyMatch(webElement -> webElement.getText().equals(prodName));
     }
 
-    public CheckoutPage navigateToCheckoutPage() {
+    public void navigateToCheckoutPage() {
         jsClick(checkoutBtn);
-        return  new CheckoutPage(driver);
     }
 }

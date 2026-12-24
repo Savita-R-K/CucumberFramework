@@ -1,15 +1,15 @@
 Feature: Application Login
 
   @regression
-  Scenario Outline: Login with valid credentials
+  Scenario Outline: Login with multiple credentials
     Given user navigates to landing page
     When user login with "<username>" and "<password>"
     Then  home page is displayed
     And validate login successful msg
     Examples:
-      | username                   | password |
-      | savitarkalla57@gmail.com   | Pass@123 |
-      | savitaravindra57@gmail.com | Savita@123|
+      | username                   | password   |
+      | savitaravindra57@gmail.com | Pass@123   |
+      | savitarkalla57@gmail.com   | Savita@123 |
 
   @regression
   Scenario: Login with valid credentials

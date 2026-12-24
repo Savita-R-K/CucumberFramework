@@ -1,0 +1,27 @@
+package steps;
+
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.junit.Assert;
+import pages.ProductPage;
+
+public class ProductPageSteps {
+
+    ProductPage productPage;
+    @Then("home page is displayed")
+    public void home_page_is_displayed() {
+        productPage=new ProductPage();
+
+    }
+
+    @Then("validate login successful msg")
+    public void validate_login_successful_msg() throws InterruptedException {
+        Assert.assertEquals("Login Successfully", productPage.getLoginMessage());
+        Thread.sleep(3000);
+    }
+
+    @When("user clicks on signUp")
+    public void userClicksOnSignUp() {
+
+    }
+}

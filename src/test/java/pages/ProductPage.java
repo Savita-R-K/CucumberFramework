@@ -16,7 +16,6 @@ public class ProductPage extends AbstractComponent {
     @FindBy(xpath = "//div[contains(@aria-label,'Product Added To Cart')]")
     WebElement addedToCartAlert;
 
-
     @FindBy(css = "[aria-label='Login Successfully']")
     WebElement loginMsg;
 
@@ -25,13 +24,6 @@ public class ProductPage extends AbstractComponent {
 
     @FindBy(css = "button[routerlink='/dashboard/myorders']")
     WebElement ordersBtn;
-
-    WebDriver driver;
-
-    public ProductPage(WebDriver driver) {
-        super(driver);
-        this.driver = driver;
-    }
 
     public List<WebElement> getProductList() {
         List<WebElement> productList = driver.findElements(By.cssSelector("div[class='card']"));
@@ -79,9 +71,8 @@ public class ProductPage extends AbstractComponent {
         return addedToCartAlert.getText();
     }
 
-    public CartPage navigateToCartPage() {
+    public void navigateToCartPage() {
         jsClick(cartBtn);
-        return new CartPage(driver);
     }
 
     public String getToastMessage() {
@@ -94,9 +85,7 @@ public class ProductPage extends AbstractComponent {
         return loginMsg.getText().trim();
     }
 
-
-    public MyOrdersPage navigateToMyOrdersPage() {
+    public void navigateToMyOrdersPage() {
         jsClick(ordersBtn);
-        return new MyOrdersPage(driver);
     }
 }

@@ -11,11 +11,6 @@ public class MyOrdersPage extends AbstractComponent {
     @FindBy(css="tbody tr:nth-child(1) td:nth-child(3)")
     WebElement recentOrder;
 
-    public MyOrdersPage(WebDriver driver) {
-        super(driver);
-        this.driver=driver;
-    }
-
     public boolean assertOrderHistory(String orderId) {
         WebElement ele=driver.findElement(By.xpath(String.format("//th[text()='%s']",orderId)));
         return ele.isDisplayed();
