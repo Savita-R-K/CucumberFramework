@@ -1,6 +1,5 @@
 package utils;
 
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -11,9 +10,8 @@ public class PropertiesManager {
     private static final ThreadLocal<Properties> prop =
             new ThreadLocal<>();
 
-    static Properties properties;
-
     public static void initProp() {
+        Properties properties;
         try {
             properties = new Properties();
             properties.load(Files.newInputStream(
@@ -27,6 +25,10 @@ public class PropertiesManager {
     public static Properties getPropRef() {
         return prop.get();
     }
+    public static void removePropRef() {
+        prop.remove();
+    }
+
 
     public static String getProp(String key) {
         return prop.get().getProperty(key);
@@ -35,6 +37,5 @@ public class PropertiesManager {
     public static void setProp(String key, String value) {
         prop.get().setProperty(key,value);
     }
-
 
 }

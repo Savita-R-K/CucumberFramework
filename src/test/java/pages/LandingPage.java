@@ -1,5 +1,6 @@
 package pages;
 
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -16,9 +17,14 @@ public class LandingPage extends AbstractComponent {
     @FindBy(css="input[type='submit']")
     WebElement loginBtn;
 
-    public void login(String username, String password) {
+    public LandingPage(WebDriver driver){
+        super(driver);
+    }
+
+    public void login(String username, String password) throws InterruptedException {
         usernameField.sendKeys(username);
         passwordField.sendKeys(password);
+        Thread.sleep(2);
         loginBtn.click();
     }
 

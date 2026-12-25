@@ -43,24 +43,6 @@ public class DriverManager {
         return driver.get();
     }
 
+    public static void removeDriver() { driver.remove(); }
 
-//    public static String getScreenshotPathForTest(
-//            String testCaseName, WebDriver driver)
-//            throws IOException {
-//
-//        TakesScreenshot screenshot = (TakesScreenshot) driver;
-//
-//        File src = screenshot.getScreenshotAs(OutputType.FILE);
-//
-//        File dest = new File(
-//                System.getProperty("user.dir")
-//                        + "//reports//"
-//                        + testCaseName + "_"
-//                        + Thread.currentThread().getId()
-//                        + ".png");
-//
-//        FileUtils.copyFile(src, dest);
-//
-//        return dest.getAbsolutePath();
-//    }
 }

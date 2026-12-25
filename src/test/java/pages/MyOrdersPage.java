@@ -6,7 +6,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class MyOrdersPage extends AbstractComponent {
-    WebDriver driver;
+
+    public MyOrdersPage(WebDriver driver){
+        super(driver);
+    }
 
     @FindBy(css="tbody tr:nth-child(1) td:nth-child(3)")
     WebElement recentOrder;

@@ -6,6 +6,10 @@ import org.openqa.selenium.support.FindBy;
 
 public class CheckoutPage extends AbstractComponent {
 
+    public CheckoutPage(WebDriver driver){
+        super(driver);
+    }
+
     @FindBy(css = "input[placeholder='Select Country']")
     WebElement countryInputBox;
     @FindBy(xpath = "//button[contains(@class,'ta-item')][2]")

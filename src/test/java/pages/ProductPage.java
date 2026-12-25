@@ -10,6 +10,10 @@ import java.util.List;
 
 public class ProductPage extends AbstractComponent {
 
+    public ProductPage(WebDriver driver){
+        super(driver);
+    }
+
     @FindBy(xpath = "//div[contains(@aria-label,'Incorrect email')]")
     WebElement alert;
 

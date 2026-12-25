@@ -1,53 +1,56 @@
 package steps;
 
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.WebDriver;
-import pages.LandingPage;
-import utils.DriverManager;
+import utils.ExtentReportManager;
+import utils.ExtentTestManager;
 
-import java.io.File;
-import java.io.IOException;
-import static utils.DriverManager.getDriver;
-import static utils.PropertiesManager.getPropRef;
-import static utils.PropertiesManager.initProp;
+import java.util.Base64;
+
+import static utils.DriverManager.*;
+import static utils.PropertiesManager.*;
 
 public class hooks {
-    ThreadLocal<LandingPage> landingPage;
-
-//  To initialize driver only for the particular tagged scenarios like only for UI => Before("@UI")
+    //  To initialize driver only for the particular tagged scenarios like only for UI => Before("@UI")
     @Before
-    public void initTest() {
+    public void initTest(Scenario scenario) {
         initProp();
-        DriverManager.initDriver();
+        initDriver();
+        ExtentTest test = ExtentReportManager.getReportObject().createTest(scenario.getName());
+        ExtentTestManager.setTest(test);
     }
 
     @After
-    public void tearDown() {
-        if (getDriver() != null) {
-            getDriver().quit();
+    public void tearDown(Scenario scenario) {
+        ExtentTest test = ExtentTestManager.getTest();
+        try {
+            if (getDriver() != null) {
+                if (scenario.isFailed()) {
+                    test.log(Status.FAIL, "Scenario Failed");
+                    TakesScreenshot screenshot = (TakesScreenshot) getDriver();
+                    byte[] screenshotBytes = screenshot.getScreenshotAs(OutputType.BYTES);
+                    scenario.attach(screenshotBytes, "image/png", scenario.getName());
+                    test.addScreenCaptureFromBase64String(Base64.getEncoder().encodeToString(screenshotBytes));
+                } else {
+                    test.log(Status.PASS, "Scenario Passed");
+                }
+            }
+        } catch (Exception e) {
+            test.log(Status.WARNING, "Error while capturing screenshot: " + e.getMessage());
+        } finally {
+            if (getDriver() != null) {
+                getDriver().quit();
+            }
+            removeDriver();
+            if (getPropRef() != null) {
+                removePropRef();
+            }
+            ExtentTestManager.unload();
         }
     }
-//
-//    public static String getScreenshotPathForTest(
-//            String testCaseName, WebDriver driver)
-//            throws IOException {
-//
-//        TakesScreenshot screenshot = (TakesScreenshot) driver;
-//
-//        File src = screenshot.getScreenshotAs(OutputType.FILE);
-//
-//        File dest = new File(
-//                System.getProperty("user.dir")
-//                        + "//reports//"
-//                        + testCaseName + "_"
-//                        + Thread.currentThread().getId()
-//                        + ".png");
-//
-//        FileUtils.copyFile(src, dest);
-//
-//        return dest.getAbsolutePath();
-//    }
 }
