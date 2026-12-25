@@ -6,7 +6,6 @@
 
         <classes>
             <class name="runner.TestRunner"/>
-<!--            <class name="runner.ParallelRunner"/>-->
         </classes>
 
     </test>

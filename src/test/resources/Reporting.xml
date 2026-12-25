@@ -3,12 +3,12 @@
 <suite name="Cucumber parallel Execution">
 
     <listeners>
-        <listener class-name="utils.ExtentReportListener"/>
         <listener class-name="utils.ExtentReportManagerListener"/>
     </listeners>
     <test name="TestNG listener for report creation">
         <classes>
             <class name="runner.ParallelRunner"/>
+            <class name="runner.FailedScenarioRunner"/>
         </classes>
     </test>
 </suite>
